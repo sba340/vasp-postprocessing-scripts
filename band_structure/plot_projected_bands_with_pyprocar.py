@@ -5,9 +5,10 @@ This script is a command-line wrapper around pyprocar.bandsplot. It produces
 one plain band structure and, for each --atoms group given, one band structure
 projected onto those atoms.
 
-It uses the PyProcar 5.x interface (bandsplot with the procarfile, outcar and
-kpointsfile arguments). PyProcar 6 changed this interface, so with PyProcar 6
-install a 5.x release or adapt the call.
+It uses the older PyProcar interface in which bandsplot takes the PROCAR file
+as its first argument together with the outcar and kpointsfile options. This
+exists in the 4.x and 5.x releases. PyProcar 6 changed the interface, so with
+PyProcar 6 install an older release or adapt the call.
 
 Required files (names can be changed with the options below):
     PROCAR   projected band output, from a calculation with LORBIT = 11
@@ -60,13 +61,14 @@ def load_pyprocar():
     try:
         import pyprocar
     except ImportError:
-        sys.exit("PyProcar is not installed. Install a 5.x release, for example: "
-                 "pip install pyprocar==5.6.6")
-    if 'procarfile' not in inspect.signature(pyprocar.bandsplot).parameters:
-        sys.exit("This script needs the PyProcar 5.x interface of bandsplot "
-                 "(procarfile, outcar and kpointsfile arguments). The installed "
-                 "version uses a different interface.")
-    return pyprocar
+        sys.exit("PyProcar is not installed. Install a 4.x or 5.x release, "
+                 "for example: pip install pyprocar==5.6.6")
+    params = inspect.signature(pyprocar.bandsplot).parameters
+    if 'outcar' not in params or 'kpointsfile' not in params:
+        sys.exit("This script needs the older PyProcar interface of bandsplot "
+                 "(outcar and kpointsfile options). The installed version uses "
+                 "a different interface.")
+    return pyprocar, params
 
 
 def main():
@@ -74,11 +76,13 @@ def main():
     for path in (args.procar, args.outcar, args.kpoints):
         if not os.path.isfile(path):
             sys.exit("%s not found." % path)
-    pyprocar = load_pyprocar()
+    pyprocar, params = load_pyprocar()
 
     common = dict(outcar=args.outcar, kpointsfile=args.kpoints,
                   elimit=args.elimit, grid=True,
-                  permissive=not args.strict, show=False)
+                  permissive=not args.strict)
+    if 'show' in params:  # newer releases would otherwise open a window
+        common['show'] = False
 
     pyprocar.bandsplot(args.procar, mode='plain', color=args.color,
                        savefig='%s-band.pdf' % args.prefix,
