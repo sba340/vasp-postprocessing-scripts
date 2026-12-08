@@ -20,6 +20,8 @@ Python 3.8 or later. Individual scripts list their own dependencies (numpy and m
 | plot_projected_bands_with_pyprocar.py | band_structure | Command-line wrapper for PyProcar (4.x or 5.x): plain and atom-projected band structures from PROCAR |
 | compare_two_band_structures_with_pyprocar.py | band_structure | Command-line wrapper that overlays two PROCAR band structures with PyProcar (needs release 5.1.0 or older) |
 | prepare_procar_with_pyprocar.py | band_structure | Command-line wrapper to repair or filter (bands, k-points, spin, atoms) a PROCAR file with PyProcar |
+| plot_band_edge_alignment_diagram.py | band_alignment | Band edge alignment diagram from a CSV of valence and conduction band edges, with water redox levels |
+| example_band_edges.csv | band_alignment | Illustrative input file for the band alignment script (hypothetical values) |
 
 Input files are not included. Each script reads standard VASP output from the
 current working directory.
