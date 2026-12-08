@@ -1,1 +1,7 @@
+# Illustrative values for a hypothetical semiconductor, in eV relative to vacuum.
+# Replace them with your own results.
+label,vb,cb,vacuum
+Method A,-6.20,-3.90,0.0
+Method B,-5.60,-3.70,0.0
+Method C,-5.90,-3.50,0.0
 
