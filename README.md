@@ -22,6 +22,7 @@ Python 3.8 or later. Individual scripts list their own dependencies (numpy and m
 | prepare_procar_with_pyprocar.py | band_structure | Command-line wrapper to repair or filter (bands, k-points, spin, atoms) a PROCAR file with PyProcar |
 | plot_band_edge_alignment_diagram.py | band_alignment | Band edge alignment diagram from a CSV of valence and conduction band edges, with water redox levels |
 | example_band_edges.csv | band_alignment | Illustrative input file for the band alignment script (hypothetical values) |
+| plot_lobster_coop_cohp.py | coop_cohp | Plots COHP and COOP curves from LOBSTER output files, with optional integration below the Fermi level |
 
 Input files are not included. Each script reads standard VASP output from the
 current working directory.
